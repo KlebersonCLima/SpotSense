@@ -2,20 +2,18 @@
 
 \textbf{\textit{Hardware:}}
 \begin{itemize}
-  \item Placa de desenvolvimento: ESP32 DevKit na versão final. No começo usamos um Arduino UNO, que não tem Wi-Fi, e por isso precisava de um computador no meio para enviar os dados.
-  \item Sensor: ultrassônico HC-SR04, de 5 V, que mede distâncias de 2 cm a 4 m.
-  \item Atuador: o LED azul da própria placa ESP32 (pino GPIO 2), que acende quando a vaga está ocupada. Não usamos outros atuadores, já que a saída principal do sistema é a tela.
-  \item Um resistor de 1 k$\Omega$ e outro de 2 k$\Omega$ formando um divisor de tensão no pino Echo do sensor, \textit{jumpers} e cabo USB. A alimentação vem da porta USB do notebook.
-  \item Maquete de uma vaga, com base escura, vaga delimitada por palitos pintados de amarelo e uma haste de madeira que sustenta o sensor sobre a vaga.
+  \item Placa de desenvolvimento: ESP32 DevKit na versão final. No começo usamos um Arduino UNO, que não tem Wi-Fi e por isso precisava de um computador no meio para enviar os dados.
+  \item Sensores: ultrassônico HC-SR04, de 5 V, que mede distâncias de 2 cm a 4 m.
+  \item Atuadores: o LED azul da própria placa ESP32 (pino GPIO 2), que acende quando a vaga está ocupada. Não usamos outros atuadores, já que a saída principal do sistema é a tela.
+  \item Fontes, cabos, jumpers, resistores, protoboard, etc.: um resistor de 1 k$\Omega$ e outro de 2 k$\Omega$ formando um divisor de tensão no pino Echo do sensor, \textit{jumpers} e cabo USB. A alimentação vem da porta USB do notebook. A maquete tem uma base escura, a vaga delimitada por palitos pintados de amarelo e uma haste de madeira que sustenta o sensor sobre a vaga.
 \end{itemize}
 
 \textbf{\textit{Software:}}
 \begin{itemize}
-  \item Linguagens de programação: C/C++ no firmware, TypeScript na aplicação e na função da nuvem, SQL no banco de dados e Python na ponte serial usada no protótipo com o UNO.
-  \item Ambiente de desenvolvimento: Visual Studio Code, PlatformIO para gravar o ESP32, Docker e Supabase CLI para rodar o banco localmente.
-  \item Bibliotecas e \textit{frameworks}: Nuxt 3 (3.21), Vue 3 (3.5), Nuxt UI 3 (3.3), Tailwind CSS 4 (4.3), \texttt{supabase-js} (2.118), Zod 4 e pnpm 11 para gerenciar o repositório. No firmware, o \textit{framework} Arduino para ESP32 e uma biblioteca nossa chamada \texttt{SensorVaga}, usada tanto no UNO quanto no ESP32.
-  \item Serviços: Supabase (PostgreSQL, autenticação, \textit{Realtime} e \textit{Edge Functions}) e GitHub, com GitHub Pages para publicar o site.
-  \item Ferramentas de teste: \texttt{curl}, para simular a placa antes de ela existir e para testar erros de autenticação; monitor serial do PlatformIO; ESLint e verificação de tipos do TypeScript.
+  \item Linguagem de programação: C/C++ no firmware, TypeScript na aplicação e na função da nuvem, SQL no banco de dados e Python na ponte serial usada no protótipo com o UNO.
+  \item IDE / Ambiente de desenvolvimento: Visual Studio Code, PlatformIO para gravar o ESP32, e Docker com Supabase CLI para rodar o banco localmente.
+  \item Bibliotecas e frameworks: Nuxt 3 (3.21), Vue 3 (3.5), Nuxt UI 3 (3.3), Tailwind CSS 4 (4.3), \texttt{supabase-js} (2.118), Zod 4 e pnpm 11 para gerenciar o repositório. No firmware, o \textit{framework} Arduino para ESP32 e uma biblioteca nossa chamada \texttt{SensorVaga}, usada tanto no UNO quanto no ESP32. Na nuvem, o Supabase (PostgreSQL, autenticação, \textit{Realtime} e \textit{Edge Functions}), e o GitHub Pages para publicar o site.
+  \item Ferramentas de teste/simulação: não usamos simuladores como Tinkercad ou Wokwi, porque o sensor e a placa já estavam disponíveis. Testamos com o \texttt{curl}, que simulava a placa antes de ela existir e serviu para provocar erros de autenticação, com o monitor serial do PlatformIO, e com o ESLint e a verificação de tipos do TypeScript no código do site.
 \end{itemize}
 
 As informações técnicas do sensor e da placa vieram dos manuais dos fabricantes (Cytron Technologies, 2013; Espressif Systems, s.d.), e consultamos a documentação do Supabase, do PostgreSQL, do Nuxt e do PlatformIO ao longo do desenvolvimento (Supabase Inc., s.d.; PostgreSQL Global Development Group, s.d.; Nuxt, s.d.; PlatformIO Labs, s.d.).

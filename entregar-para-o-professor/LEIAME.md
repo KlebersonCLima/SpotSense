@@ -53,14 +53,12 @@ Todas ficam em `relatorio/figuras/`, com o padrão `origem-contexto-assunto.jpg`
 | Arquivo | O que mostra |
 |---|---|
 | `maquete-sensor-vaga.jpg` | Maquete com o sensor sobre a vaga |
-| `site-login.jpg` | Tela de login |
 | `site-modal-dispositivo-iot.jpg` | Registro do dispositivo (token coberto) |
-| `site-desktop-mapa-vagas-simuladas.jpg` | Mapa com vagas simuladas (desktop) |
 | `site-desktop-atividade-sensor.jpg` | Mapa e atividade do sensor (desktop) |
-| `site-desktop-bloqueio-vaga-fisica.jpg` | Aviso ao clicar numa vaga física (desktop) |
 | `site-celular-vaga-fisica-ocupada.jpg` | Vaga 20 ocupada (celular) |
 | `site-celular-vaga-fisica-livre.jpg` | Vaga 20 livre (celular) |
-| `site-celular-atividade-sensor.jpg` | Aba de atividade (celular) |
 | `site-celular-bloqueio-vaga-fisica.jpg` | Aviso ao clicar numa vaga física (celular) |
+
+O esquema elétrico, o diagrama de arquitetura, o fluxograma e o gráfico de tempos são desenhados no próprio LaTeX (TikZ e pgfplots), então não há arquivo de imagem para eles.
 
 > Nunca salvar aqui imagens com token, senha de Wi-Fi ou chave do Supabase visíveis.
