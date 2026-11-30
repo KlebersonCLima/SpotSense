@@ -15,7 +15,7 @@ entregar-para-o-professor/
 │   ├── secoes/               uma seção por arquivo (00 a 07)
 │   └── figuras/              imagens usadas no relatório
 ├── codigo/                   instruções de execução e arquitetura dos arquivos
-├── slides/                   roteiro dos slides
+├── slides/                   apresentação (index.html e PDF) e roteiro
 └── video-pitch/              roteiro do vídeo (e onde salvar o vídeo)
 ```
 
@@ -25,15 +25,15 @@ entregar-para-o-professor/
 |---|---|---|---|
 | 10 | Proposta e Relatório Final | [relatorio](relatorio/) | Escrito e completo. Falta compilar no Overleaf e conferir o PDF |
 | 10 | Complexidade e desenvolvimento | [codigo](codigo/) e GitHub | Código publicado no GitHub, com instruções e arquitetura |
-| 10 | Vídeo pitch (máx. 3 min) | [video-pitch](video-pitch/) | Falta gravar |
-| 10 | Apresentação em sala | [slides](slides/) | Falta montar os slides |
+| 10 | Vídeo pitch (máx. 3 min) | [video-pitch](video-pitch/) | Roteiro com fala pronto; falta gravar |
+| 10 | Apresentação em sala | [slides](slides/) | **Pronta** (14 slides com animações, em `index.html` e PDF) |
 
 ## O que falta fazer
 
 1. **Relatório:** o cabeçalho já está preenchido. Enviar a pasta `relatorio/` inteira ao Overleaf e compilar com **pdfLaTeX**. O relatório **não foi compilado antes de entregar a você**; se o Overleaf mostrar erro, o log aponta a linha.
 2. **Fotos que ainda faltam** (opcionais, melhoram o relatório): a ligação do sensor ao ESP32 de perto (com o divisor de tensão), o print do monitor serial com `POST ... HTTP 200` e o terminal com o `curl` retornando 200 e 401. Salvar em `relatorio/figuras/` e incluir em `04-implementacao-resultados.tex`.
 3. **Vídeo:** gravar seguindo [video-pitch/ROTEIRO.md](video-pitch/ROTEIRO.md). Menos de 3:00.
-4. **Slides:** montar seguindo [slides/ROTEIRO-SLIDES.md](slides/ROTEIRO-SLIDES.md).
+4. **Slides:** abrir `slides/index.html` e ensaiar (como apresentar em [slides/ROTEIRO-SLIDES.md](slides/ROTEIRO-SLIDES.md)). Se o grupo teve outras etapas do semestre, acrescentar nos slides 5 e 6.
 5. **Código:** conferir se o push final foi feito e se o repositório abre sem login.
 
 ## Checklist final de envio
@@ -41,7 +41,7 @@ entregar-para-o-professor/
 - [ ] `relatorio.pdf` gerado no Overleaf, sem texto vermelho
 - [ ] Repositório público com o push final: https://github.com/KlebersonCLima/SpotSense
 - [ ] Site abrindo: https://klebersonclima.github.io/SpotSense/
-- [ ] Slides exportados em `.pptx` e `.pdf`
+- [ ] Slides: `slides/SpotSense-slides.pdf` para enviar e `index.html` para apresentar
 - [ ] Vídeo com duração de até 3:00 e áudio audível
 - [ ] Todos os integrantes citados no relatório e nos slides
 - [ ] Forma de envio conferida (plataforma ou e-mail do professor)

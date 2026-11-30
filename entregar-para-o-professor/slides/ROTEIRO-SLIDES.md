@@ -1,46 +1,60 @@
 # Slides da apresentação em sala (10 pts)
 
-**Exigência do professor:** conjunto de slides que registre, de forma clara e organizada, **todas as etapas desenvolvidas ao longo do semestre**, com **objetivos e resultados alcançados**. Pode incluir **prints e/ou screencasts** da aplicação em execução.
+**Exigência do professor:** slides que registrem, de forma clara e organizada, **todas as etapas desenvolvidas ao longo do semestre**, com **objetivos e resultados alcançados**, podendo incluir prints e screencasts da aplicação.
 
-**Tempo:** os grupos têm ~10 minutos (horários de 10 em 10 min no cronograma). Mire em 8 min de fala + perguntas.
-**Datas:** 02/12 (quarta) ou 04/12 (sexta) — confirmar a do grupo.
+**Datas:** 02/12 (quarta) ou 04/12 (sexta). Cada grupo tem cerca de 10 minutos. Confirmar a data do grupo.
 
-Salvar aqui: `SpotSense-slides.pptx` e `SpotSense-slides.pdf`. Imagens prontas em `../relatorio/figuras/`.
+## O que tem aqui
 
-## Estrutura sugerida (≈ 14 slides)
+| Arquivo | Para quê |
+|---|---|
+| `index.html` | A apresentação (site de slides). **Abrir com duplo clique no navegador.** |
+| `SpotSense-slides.pdf` | A mesma apresentação em PDF (14 páginas), para enviar ou usar de reserva |
+| `estilo.css` | Visual dos slides |
+| `lib/` | Biblioteca Reveal.js (licença MIT), já incluída. **Funciona sem internet.** |
 
-| # | Slide | Conteúdo | Visual |
+As imagens dos slides vêm de `../relatorio/figuras/`. **Não mova** a pasta `slides/` para longe da pasta `relatorio/`, senão as imagens somem.
+
+## Como apresentar
+
+1. Abra `index.html` no Chrome ou no Edge (duplo clique).
+2. **Tela cheia: tecla `F`.** Sair: `Esc`.
+3. Avançar: seta direita, espaço ou clique nas setas. Voltar: seta esquerda.
+4. Muitos slides têm animação: cada toque na seta revela o próximo item.
+5. `Esc` mostra a **visão geral** de todos os slides (bom para pular para um específico).
+6. `S` abre a **visão do apresentador**, com as anotações de fala de cada slide (precisa abrir pelo navegador; se não abrir, use o roteiro abaixo).
+
+## Gerar o PDF de novo (se mudar algo)
+
+Abra `index.html?print-pdf` no Chrome, aperte `Ctrl+P`, escolha **Salvar como PDF**, margens **Nenhuma**, ative **Gráficos de plano de fundo**. Cada slide vira uma página.
+
+## Roteiro dos 14 slides (cerca de 10 minutos)
+
+| # | Slide | Tempo | O que falar |
 |---|---|---|---|
-| 1 | Capa | SpotSense, grupo, integrantes, disciplina, professor | Logo |
-| 2 | Problema | Procurar vaga livre gasta tempo; gestor não sabe a ocupação | Foto/ícone |
-| 3 | Solução e diferencial | Sensor real → site em tempo real; vagas simuladas + 1 vaga física | Diagrama curto |
-| 4 | Objetivos | Os objetivos específicos do relatório (seção 3) | Lista |
-| 5 | Arquitetura | Sensor → ESP32 → Edge Function → Banco → Realtime → Site | Diagrama |
-| 6 | **Etapa 1 — Estrutura** | Monorepo, regras, documentação · *Resultado:* base pronta | — |
-| 7 | **Etapa 2 — Banco e site** | Tabelas, RLS, triggers, mapa em tempo real, Edge Function · *Resultado:* testado com `curl` | Print do mapa |
-| 8 | **Etapa 3 — Padronização** | Código e banco em português · *Resultado:* lint e typecheck limpos | — |
-| 9 | **Etapa 4 — Protótipo UNO** | Sensor + UNO + ponte serial · *Resultado:* mão no sensor muda a vaga | Foto |
-| 10 | **Etapa 5 — Ajuste do sensor** | Falsos alarmes → mediana, calibração, histerese, 3 confirmações | Gráfico de leituras |
-| 11 | **Etapa 6 — ESP32 / Etapa 7 — Nuvem** | Wi-Fi direto à função; Supabase na nuvem + GitHub Pages · *Resultado:* HTTP 200 e site refletindo | Print do monitor serial |
-| 12 | Segurança | Token com hash, service_role só no servidor, regra no banco, RLS | Tabela |
-| 13 | Demonstração | Screencast curto (ou demo ao vivo com plano B) | Vídeo |
-| 14 | Resultados, limitações e próximos passos | Números medidos; 1 vaga física; mais sensores | Tabela |
-| 15 | Conclusão e perguntas | Aprendizados · links do repositório e do site | QR code |
+| 1 | Capa | 0:20 | Apresentar o grupo e o projeto |
+| 2 | O problema | 0:40 | Motorista, gestor e cidade: falta informação automática sobre cada vaga |
+| 3 | A solução | 0:50 | Caminho da informação; vaga simulada x vaga física |
+| 4 | Hardware e maquete | 0:40 | ESP32, sensor, divisor de tensão, LED, Wi-Fi |
+| 5 | Etapas (1/2) | 0:50 | Estrutura, banco e site, protótipo com UNO |
+| 6 | Etapas (2/2) | 0:50 | Ajuste do sensor, ESP32 e nuvem, testes |
+| 7 | Como o sensor decide | 0:50 | Mediana, calibração, margem, histerese |
+| 8 | Segurança | 0:40 | Token com hash, chave fora da placa, regra no banco |
+| 9 | A aplicação | 0:30 | Mapa, vaga física, atividade com origem do sensor |
+| 10 | Demonstração | 1:30 | **Demo ao vivo** com o roteiro do slide |
+| 11 | Resultados dos testes | 0:50 | 6 de 6 corretas; 3,2 s medido; 1 a 1,5 s estimado |
+| 12 | Problemas e aprendizados | 0:40 | Sensor danificado, histerese, margem, Wi-Fi |
+| 13 | Oportunidade de negócio | 0:30 | Quem compraria, como vender, o que falta |
+| 14 | Conclusão | 0:30 | Resumo, próximos passos e links. Abrir para perguntas |
 
-> Cada etapa precisa de **objetivo** e **resultado** explícitos — é o que o professor pede. As etapas acima vêm do histórico real do Git (04/11, 13/11, 26/11) e de [docs/guia-de-apresentacao.md](../../docs/guia-de-apresentacao.md), seção 5. Se o grupo tiver feito outras etapas no semestre (pesquisa, escolha de sensor, maquete, definição de requisitos), **acrescente-as** — o enunciado pede todas.
+> O professor pediu **todas as etapas do semestre**. Os slides 5 e 6 usam as etapas registradas no Git (04/11 a 30/11). Se o grupo teve outras etapas antes do código (pesquisa, escolha do sensor, montagem da maquete), **acrescentem** nesses slides.
 
-## Prints/screencasts a capturar
+## Antes de apresentar
 
-Ver a lista em [../relatorio/figuras/](../relatorio/figuras/).
-
-## Perguntas prováveis
-
-Respostas prontas em [docs/guia-de-apresentacao.md](../../docs/guia-de-apresentacao.md), seção 7.
-
-## Checklist antes de apresentar
-
-- [ ] Placa ligada com a vaga **vazia** (é aí que calibra)
-- [ ] Wi-Fi 2,4 GHz disponível (casa ou hotspot do celular)
-- [ ] Site aberto e logado
-- [ ] Plano B: Docker + `pnpm db:start` + `pnpm dev`, placa apontando para o notebook
-- [ ] Slides abertos em `.pdf` também (se o `.pptx` falhar)
+- [ ] Abrir `index.html` e passar por todos os slides uma vez
+- [ ] **Hotspot do celular ligado** (2,4 GHz) antes de ligar a placa
+- [ ] Placa ligada com a vaga **vazia** e "Wi-Fi conectado" no monitor
+- [ ] Objeto com **2 cm ou mais**, bem sob o sensor
+- [ ] Site aberto e logado (para a demo do slide 10)
+- [ ] `SpotSense-slides.pdf` à mão, caso o navegador falhe
+- [ ] Respostas às perguntas prováveis: [docs/guia-de-apresentacao.md](../../docs/guia-de-apresentacao.md), seção 7

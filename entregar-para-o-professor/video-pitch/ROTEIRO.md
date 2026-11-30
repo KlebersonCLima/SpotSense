@@ -1,21 +1,38 @@
 # Vídeo pitch comercial (10 pts)
 
-**Exigência:** no máximo **3 minutos**, apresentando **problema**, **motivação/justificativa** e **demo da solução**, em formato de **pitch comercial**.
+**Exigência do professor:** no máximo **3 minutos**, com **problema**, **motivação/justificativa** e **demo da solução**, em formato de **pitch comercial**.
 
-> Roteiro básico, só para o grupo ter por onde começar; vão reorganizar.
+**Meta:** 2:40 a 2:55 de vídeo, para sobrar folga. Salvar aqui como `SpotSense-pitch.mp4`.
 
-| Tempo | Parte | Ideia |
-|---|---|---|
-| 0:00–0:30 | **Problema** | Quem nunca rodou o estacionamento procurando vaga? Perda de tempo, trânsito, estresse; o gestor não sabe a ocupação. |
-| 0:30–1:00 | **Motivação / justificativa** | Sensores e placas Wi-Fi ficaram baratos; dá para saber cada vaga em tempo real. |
-| 1:00–2:15 | **Demo** | Abrir o site e mostrar o mapa; clicar numa vaga simulada; tentar clicar na física (não deixa); passar a mão no sensor → vaga física fica ocupada sozinha; mostrar a atividade com origem "Sensor IoT". |
-| 2:15–2:45 | **Valor** | Para o motorista, achar vaga rápido; para o gestor, dados em tempo real; seguro e escalável (um token por sensor). |
-| 2:45–3:00 | **Fechamento** | Nome SpotSense, equipe, link do site. |
+## Roteiro com fala
+
+| Tempo | Parte | O que aparece | Fala sugerida |
+|---|---|---|---|
+| 0:00 a 0:25 | **Problema** | Imagem de estacionamento cheio, ou a logo do SpotSense | "Todo mundo já rodou um estacionamento inteiro atrás de vaga. Perde tempo, gasta combustível e ainda atrapalha quem está saindo. E para quem administra o lugar, não existe um número confiável de quantas vagas estão ocupadas agora." |
+| 0:25 a 0:55 | **Motivação** | Slide "A solução" (fluxo sensor → site) | "Hoje sensor e placa com Wi-Fi custam pouco, então dá para saber a situação de cada vaga. Foi isso que a gente fez no SpotSense: um sensor mede a vaga, uma placa envia a informação e o site atualiza sozinho, sem ninguém clicar." |
+| 0:55 a 2:05 | **Demo** | Tela do site ao lado da maquete (ver passos abaixo) | Narrar cada passo da demo, curto: "Aqui está o mapa com as vagas. Essas são simuladas, mudam com um clique. Esta é a vaga física: se eu tentar clicar, o sistema não deixa. Agora vou colocar um objeto sob o sensor... a vaga muda para ocupada sozinha. Tiro o objeto, volta para livre. E na atividade aparece que a origem foi o sensor IoT." |
+| 2:05 a 2:35 | **Valor** | Slide "Oportunidade de negócio" | "Para o gestor, são dados de ocupação em tempo real. Para o motorista, achar vaga mais rápido. E é um serviço que escala: cada vaga é uma placa com token próprio, e o modelo é assinatura por vaga monitorada." |
+| 2:35 a 2:50 | **Fechamento** | Slide final com os links | "Eu sou [nome], e esse é o SpotSense. O código e o site estão no GitHub, os links estão na tela. Obrigado." |
+
+## Passos da demo (1:10)
+
+1. Mostrar o mapa de vagas (3 s).
+2. Clicar numa vaga **simulada**: ela troca na hora.
+3. Clicar na vaga **física**: aparece o aviso de que só o sensor muda o estado.
+4. **Colocar o objeto** sob o sensor: a vaga 20 vira ocupada e o aviso aparece. Mostrar a maquete e a tela juntas.
+5. **Tirar o objeto**: volta para livre.
+6. Abrir a **atividade** e mostrar a origem "Sensor IoT".
 
 ## Antes de gravar
 
-- [ ] Placa ligada com a vaga vazia, Wi-Fi ok, site logado
-- [ ] Gravar a tela e a maquete (celular na vertical ou horizontal, sem tremer)
-- [ ] Cronometrar: **menos de 3:00**
-- [ ] Áudio claro, sem ruído
-- [ ] Salvar aqui como `SpotSense-pitch.mp4`
+- [ ] **Hotspot do celular ligado** (2,4 GHz) antes de ligar a placa. A placa tenta o hotspot primeiro.
+- [ ] Ligar a placa com a **vaga vazia** (é aí que ela calibra) e esperar o "Wi-Fi conectado".
+- [ ] Objeto com **2 cm ou mais de altura**, colocado **bem embaixo do sensor**. Objeto fino ou na borda não é detectado.
+- [ ] Site aberto e logado, na página do estacionamento com a vaga física.
+- [ ] Gravar a tela do computador e a maquete (celular parado, sem tremer). Dá para gravar tudo junto, com a tela e a maquete no mesmo enquadramento.
+- [ ] Fazer **um ensaio** antes e **cronometrar**: menos de 3:00.
+- [ ] Áudio claro, sem ruído de fundo.
+
+## Plano B para a gravação
+
+Se o sensor falhar no dia, grave a demo da vaga física com o `curl` simulando a placa (comando em `codigo/INSTRUCOES-DE-EXECUCAO.md`) e diga na narração que a chamada simula o ESP32. É menos convincente que o sensor real, então use só como reserva.
