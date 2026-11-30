@@ -5,7 +5,7 @@
 
 #define WIFI_SSID       "sua-rede"
 #define WIFI_SENHA      "sua-senha"
-#define WIFI_SSID_2     "rede-reserva"   // opcional: usada se a primeira nao estiver disponivel
+#define WIFI_SSID_2     "rede-reserva"   // opcional: so e tentada se a primeira nao conectar (as redes seguem esta ordem)
 #define WIFI_SENHA_2    "senha-reserva"
 
 // Edge Function que recebe a situação da vaga.

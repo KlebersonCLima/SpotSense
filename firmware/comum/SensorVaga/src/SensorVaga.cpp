@@ -1,15 +1,21 @@
 #include "SensorVaga.h"
 
-static const uint8_t AMOSTRAS_POR_LEITURA = 5;
-static const uint8_t LEITURAS_PARA_CONFIRMAR = 3;        // a mudança só vale se repetir
+// Mediana de 3 leituras (~100 ms) confirmada 2 vezes: a mudança é decidida em ~0,2 s.
+// Antes eram 5 amostras e 3 confirmações (~0,75 s).
+static const uint8_t AMOSTRAS_POR_LEITURA = 3;
+static const uint8_t LEITURAS_PARA_CONFIRMAR = 2;        // a mudança só vale se repetir
 static const unsigned long TEMPO_LIMITE_ECO_US = 30000;  // ~5 m; sem eco = sem objeto
 static const float DISTANCIA_SEM_ECO_CM = 400.0;
 
 // Ocupada quando o objeto está pelo menos MARGEM mais perto que o fundo.
 // MARGEM = o maior entre 1,5 cm e 8% do fundo. Com o fundo a ~20 cm, uma mão
 // encostada na superfície (~2 cm de altura) já ocupa a vaga.
+// Não reduzir abaixo de ~1 cm: na maquete a leitura oscila ~0,9 cm com a vaga
+// vazia (eco das bordas), e uma margem menor gerou "ocupada" falso nos testes.
+// Por isso objetos finos, como um celular deitado (7,4 mm), não são detectados.
 static const float MARGEM_MINIMA_CM = 1.5;
 static const float MARGEM_PROPORCIONAL = 0.08;
+static const float HISTERESE_CM = 0.3;  // distância entre o limite de ocupar e o de liberar
 // O fundo só é corrigido (para mais longe) com folga, para o ruído não mexer nele.
 static const float FOLGA_CORRECAO_FUNDO_CM = 3.0;
 static const float FUNDO_MINIMO_RECOMENDADO_CM = 8.0;
@@ -94,10 +100,13 @@ bool SensorVaga::atualizar() {
         _leiturasAlemDoFundo = 0;
     }
 
-    // Histerese: para ocupar precisa chegar bem perto; para liberar basta
-    // voltar para perto do fundo. Evita oscilar na fronteira.
+    // Histerese: ocupa abaixo de limiteOcupar e só libera acima de limiteLiberar,
+    // um pouco mais longe. Evita oscilar na fronteira.
+    // A folga é pequena de propósito: a vaga vazia oscila ~0,9 cm entre leituras. Com
+    // a liberação em "fundo - margem/2" (~0,75 cm), uma leitura vazia mais curta ainda
+    // contava como ocupada e a vaga ficava presa em "ocupada" depois de tirar o objeto.
     float limiteOcupar = _fundoCm - margemCm();
-    float limiteLiberar = _fundoCm - margemCm() / 2.0;
+    float limiteLiberar = limiteOcupar + HISTERESE_CM;
     bool novaOcupada = _ocupada ? (distancia < limiteLiberar) : (distancia < limiteOcupar);
 
     if (novaOcupada == _ocupada) {

@@ -20,16 +20,25 @@ export function useVagas(parkingLotId: string, options: { onRealtimeChange?: (mu
     { default: () => [] as Vaga[] },
   )
 
-  /** Notificação a cada mudança do sensor (o usuário não precisa estar olhando o mapa). */
+  /** Id do aviso do sensor que está na tela, para o próximo substituí-lo. */
+  let avisoDoSensorId: string | number | undefined
+
+  /**
+   * Notificação a cada mudança do sensor (o usuário não precisa estar olhando o mapa).
+   * Só o aviso mais recente fica na tela: ocupar e liberar a vaga várias vezes seguidas
+   * não empilha avisos, cada um substitui o anterior.
+   */
   function avisarMudancaDoSensor(spot: Vaga) {
     const ocupada = spot.situacao === 'ocupada'
-    toast.add({
+    if (avisoDoSensorId !== undefined) toast.remove(avisoDoSensorId)
+    const aviso = toast.add({
       title: `Vaga ${String(spot.numero).padStart(2, '0')} ficou ${ocupada ? 'ocupada' : 'disponível'}`,
       description: 'Detectado pelo sensor IoT',
       icon: 'i-lucide-radio',
       color: ocupada ? 'neutral' : 'primary',
       duration: 5000,
     })
+    avisoDoSensorId = aviso.id
   }
 
   /** IDs das vagas que mudaram há pouco (para animar no mapa). */
@@ -50,7 +59,8 @@ export function useVagas(parkingLotId: string, options: { onRealtimeChange?: (mu
   }
 
   useVagasRealtime({
-    parkingLotId,
+    estacionamentoId: parkingLotId,
+    aoReconectar: () => refresh(),
     onChange: (payload) => {
       let mudanca: MudancaTempoReal = { mudouSituacao: false, fisica: false }
       if (payload.eventType === 'DELETE') {

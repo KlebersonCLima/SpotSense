@@ -1,0 +1,19 @@
+\section{Materiais Utilizados}
+
+\textbf{\textit{Hardware:}}
+\begin{itemize}
+  \item Placa de desenvolvimento: ESP32 DevKit (versão final); Arduino UNO (protótipo inicial, sem Wi-Fi).
+  \item Sensor: ultrassônico HC-SR04.
+  \item Atuadores: não utilizados; a saída do sistema é a interface web. \PREENCHER{informar se a maquete tem LED ou outro atuador}
+  \item Divisor de tensão (resistores de 1\,k$\Omega$ e 2\,k$\Omega$) no pino \textit{Echo}, protoboard, \textit{jumpers}, cabo USB e fonte de 5\,V. \PREENCHER{conferir lista real e quantidades}
+  \item Maquete de estacionamento. \PREENCHER{materiais e dimensões}
+\end{itemize}
+
+\textbf{\textit{Software:}}
+\begin{itemize}
+  \item Linguagens: C/C++ (firmware), TypeScript (site e \textit{Edge Function}), SQL (banco) e Python (ponte serial do protótipo UNO).
+  \item IDE / ambiente: Visual Studio Code; PlatformIO (firmware); Supabase CLI e Docker (ambiente local).
+  \item Bibliotecas e \textit{frameworks}: Nuxt 3 (3.21), Vue 3 (3.5), Nuxt UI 3 (3.3), Tailwind CSS 4 (4.3), \texttt{supabase-js} (2.118), Zod 4, pnpm 11 (monorepo); \textit{framework} Arduino para ESP32 (PlatformIO, plataforma \texttt{espressif32}); biblioteca própria \texttt{SensorVaga}.
+  \item Serviços: Supabase (PostgreSQL, Auth, Realtime e \textit{Edge Functions}); GitHub e GitHub Pages (versionamento e publicação).
+  \item Ferramentas de teste: \texttt{curl} (simulação do ESP32), monitor serial do PlatformIO, ESLint e \texttt{vue-tsc} (verificação de tipos).
+\end{itemize}

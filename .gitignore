@@ -35,3 +35,12 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Entrega: artefatos gerados
+entregar-para-o-professor/2-codigo/*.zip
+entregar-para-o-professor/1-relatorio/*.aux
+entregar-para-o-professor/1-relatorio/*.log
+entregar-para-o-professor/1-relatorio/*.toc
+entregar-para-o-professor/1-relatorio/*.out
+entregar-para-o-professor/1-relatorio/*.bbl
+entregar-para-o-professor/1-relatorio/*.blg

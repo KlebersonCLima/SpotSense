@@ -21,6 +21,7 @@ export function useEstacionamentos() {
 
   // Mantém os contadores de ocupação atualizados em tempo real
   useVagasRealtime({
+    aoReconectar: scheduleRefresh,
     onChange: (payload) => {
       if (payload.eventType !== 'UPDATE') {
         scheduleRefresh()

@@ -1,0 +1,15 @@
+\section{Objetivos}
+
+\textbf{Objetivo geral:} desenvolver uma plataforma web integrada a um dispositivo IoT capaz de monitorar, em tempo real, a situação (livre ou ocupada) de vagas de estacionamento.
+
+\textbf{Objetivos específicos:}
+\begin{itemize}
+  \item Integrar hardware e software: sensor HC-SR04, ESP32, \textit{Edge Function}, banco de dados e aplicação Nuxt 3.
+  \item Garantir a comunicação entre os módulos de forma autenticada (token por dispositivo), sem expor chaves administrativas no dispositivo.
+  \item Realizar testes de conectividade (Wi-Fi, reconexão, modo nuvem e modo local) e de confiabilidade do sensor.
+  \item Armazenar a situação das vagas e o histórico de mudanças com a origem (manual ou sensor).
+  \item Impor as regras de negócio e de segurança no próprio banco (RLS e \textit{triggers}): vaga física nunca muda pela tela.
+  \item Atualizar a interface em tempo real, sem recarregar a página.
+  \item Validar o funcionamento em maquete física com uma vaga real e vagas simuladas.
+  \item Analisar a aplicabilidade comercial da solução (público-alvo, escalabilidade e modelos de negócio).
+\end{itemize}
