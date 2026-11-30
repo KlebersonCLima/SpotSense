@@ -23,14 +23,14 @@ entregar-para-o-professor/
 
 | Pontos | Critério | Onde | Estado |
 |---|---|---|---|
-| 10 | Proposta e Relatório Final | [relatorio](relatorio/) | Escrito e completo. Falta preencher **2 campos** (e-mails e orientador) e compilar no Overleaf |
+| 10 | Proposta e Relatório Final | [relatorio](relatorio/) | Escrito e completo. Falta compilar no Overleaf e conferir o PDF |
 | 10 | Complexidade e desenvolvimento | [codigo](codigo/) e GitHub | Código publicado no GitHub, com instruções e arquitetura |
 | 10 | Vídeo pitch (máx. 3 min) | [video-pitch](video-pitch/) | Falta gravar |
 | 10 | Apresentação em sala | [slides](slides/) | Falta montar os slides |
 
 ## O que falta fazer
 
-1. **Relatório:** em `relatorio/main.tex`, trocar `\emailsintegrantes` e `\orientador` (aparecem em vermelho). Enviar a pasta `relatorio/` inteira ao Overleaf e compilar com **pdfLaTeX**. O relatório **não foi compilado antes de entregar a você**; se o Overleaf mostrar erro, o log aponta a linha.
+1. **Relatório:** o cabeçalho já está preenchido. Enviar a pasta `relatorio/` inteira ao Overleaf e compilar com **pdfLaTeX**. O relatório **não foi compilado antes de entregar a você**; se o Overleaf mostrar erro, o log aponta a linha.
 2. **Fotos que ainda faltam** (opcionais, melhoram o relatório): a ligação do sensor ao ESP32 de perto (com o divisor de tensão), o print do monitor serial com `POST ... HTTP 200` e o terminal com o `curl` retornando 200 e 401. Salvar em `relatorio/figuras/` e incluir em `04-implementacao-resultados.tex`.
 3. **Vídeo:** gravar seguindo [video-pitch/ROTEIRO.md](video-pitch/ROTEIRO.md). Menos de 3:00.
 4. **Slides:** montar seguindo [slides/ROTEIRO-SLIDES.md](slides/ROTEIRO-SLIDES.md).

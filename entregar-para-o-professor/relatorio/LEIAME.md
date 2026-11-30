@@ -18,12 +18,12 @@ Segue o template da disciplina (PUC Minas, "Internet das Coisas: Aplicações e 
 
 1. Compacte a pasta `relatorio/` em `.zip` e use **New Project > Upload Project**.
 2. Em **Menu > Compiler**, escolha **pdfLaTeX**. O arquivo principal é `main.tex`.
-3. Antes de entregar, troque no `main.tex` os dois campos em vermelho: `\emailsintegrantes` e `\orientador`.
+3. O cabeçalho (autores e e-mails) já está preenchido no `main.tex`.
 
 > O relatório não foi compilado antes da entrega (não havia LaTeX neste computador). Se aparecer erro no Overleaf, o log indica a linha.
 
 ## Pendências
 
-- Preencher e-mails e orientador (acima).
+- Conferir o último e-mail do cabeçalho: o texto colado terminava em `1467695@pucminas.edu.` e eu completei com `.br`.
 - Opcional: incluir foto da ligação do sensor ao ESP32, print do monitor serial e do `curl`. Salvar em `figuras/` e inserir com `\includegraphics` em `04-implementacao-resultados.tex`.
 - Tempo de resposta: a versão final do firmware está registrada como **estimativa** (1 a 1,5 s). Se medirem com cronômetro, troquem a estimativa pelo número medido na subseção "Testes e resultados".
