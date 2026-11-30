@@ -1,0 +1,23 @@
+\section{Análise de Aplicação e Oportunidades de Negócio}
+
+\subsection*{Público-alvo e mercado}
+
+O cliente mais direto do SpotSense é quem administra um estacionamento e não tem hoje uma forma simples de saber quantas vagas estão ocupadas: estacionamentos de shoppings, hospitais, universidades, aeroportos, condomínios comerciais e empresas com garagem própria. Um segundo grupo são as prefeituras, no caso de estacionamento rotativo de rua, onde saber quais vagas estão livres ajuda a reduzir o tempo de circulação. O motorista é o usuário final, mas dificilmente seria quem paga, porque o valor do serviço aparece principalmente para quem administra o local.
+
+Não fizemos uma pesquisa de mercado formal, então não trazemos números de tamanho de mercado neste relatório. A análise a seguir parte do que o protótipo mostrou e do raciocínio sobre como o produto poderia ser usado.
+
+\subsection*{Benefícios}
+
+Do ponto de vista econômico, saber a ocupação ajuda o gestor a usar melhor as vagas, a decidir horários e preços com dados em vez de palpite e a reduzir a necessidade de alguém contando carros. Do ponto de vista social, o motorista perde menos tempo procurando vaga, e fica mais fácil monitorar vagas preferenciais, como as de pessoas com deficiência e de idosos. No ambiente, menos carros rodando em busca de vaga significa menos combustível queimado e menos emissão, um efeito pequeno em cada estacionamento mas que se soma em locais de muito movimento.
+
+\subsection*{Escalabilidade e viabilidade}
+
+Tecnicamente, crescer é repetir o que já existe: cada vaga monitorada é uma placa com seu sensor e seu token próprio. O banco e a função na nuvem já trabalham com vários dispositivos, e o Supabase cuida da infraestrutura, então o grupo não precisaria manter servidores. O hardware é barato. O HC-SR04 é vendido por cerca de R\$ 19 em lojas online, e a placa ESP32 custa mais que isso, de modo que o custo de hardware por vaga fica na casa de algumas dezenas de reais.
+
+Para virar um produto, porém, falta bastante. O sensor ultrassônico serve para a demonstração, mas num estacionamento real seria preciso algo mais confiável ao ar livre, como sensor magnético ou infravermelho, ou câmera com processamento de imagem, porque o ultrassônico é sensível a ângulo e a objetos pequenos, como vimos nos testes. Seriam necessários também uma caixa protegida contra chuva e poeira, alimentação garantida (rede elétrica ou painel solar), validação do certificado do servidor na placa e um período de teste em um estacionamento de verdade. Com 20 vagas no site e uma só com sensor, não conseguimos avaliar como o sistema se comporta com dezenas de dispositivos enviando ao mesmo tempo.
+
+\subsection*{Modelos de negócio}
+
+O modelo que nos pareceu mais natural é o de serviço por assinatura (SaaS): o estacionamento paga uma mensalidade por vaga monitorada e recebe o painel, o histórico de ocupação e os alertas. O kit com sensor e placa poderia ser vendido ou alugado com instalação, o que ajuda a cobrir o custo inicial do cliente. Existe ainda a possibilidade de oferecer os dados de disponibilidade por meio de uma API para aplicativos de mapas e de mobilidade urbana. Num segundo momento, com a ocupação já conhecida, dá para incluir serviços como reserva de vaga, cobrança integrada e preço que varia conforme a lotação.
+
+Em resumo, o SpotSense poderia ser comercializado como um serviço de monitoramento de vagas em tempo real para estacionamentos pequenos e médios que querem melhorar a ocupação e o atendimento sem um investimento inicial alto.

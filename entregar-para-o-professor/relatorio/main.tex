@@ -1,12 +1,12 @@
-% Relatório Final — SpotSense
-% Segue o "Template do Relatório Final do Projeto" (IoT: Aplicações e Oportunidades de Negócio, PUC Minas).
-% Compilar com pdfLaTeX (Overleaf ou MiKTeX). Ver LEIAME.md.
+% Relatório Final do Projeto - SpotSense
+% Segue o template da disciplina "Internet das Coisas: Aplicações e Oportunidades de Negócio" (PUC Minas).
+% Compilar com pdfLaTeX no Overleaf (Menu > Compiler > pdfLaTeX). Arquivo principal: main.tex.
 \documentclass[12pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
-\usepackage{mathptmx}          % Times, como no template
+\usepackage{mathptmx}
 \usepackage[a4paper,left=2.5cm,right=2.5cm,top=3cm,bottom=2.5cm]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -16,16 +16,18 @@
 \usepackage{float}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figuras/}}
 
-% Parágrafos justificados, sem recuo, com pequeno espaço entre eles
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \setlist{itemsep=2pt,topsep=2pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf}
 
-% Títulos de seção em negrito, 12 pt, como no template
 \titleformat{\section}{\normalfont\bfseries\normalsize}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalfont\bfseries\itshape\normalsize}{\thesubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{12pt}{4pt}
@@ -36,17 +38,10 @@
   breaklines=true,
   frame=single,
   columns=fullflexible,
-  keepspaces=true,
-  inputencoding=utf8,
-  extendedchars=true,
-  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
-           {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c c}}1 {ê}{{\^e}}1 {â}{{\^a}}1
-           {à}{{\`a}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Ó}{{\'O}}1 {Ç}{{\c C}}1
+  keepspaces=true
 }
 
-\newcommand{\PREENCHER}[1]{\textbf{\textcolor{red}{[PREENCHER: #1]}}}
-
-% Referências: 12 pt, 6 pt antes de cada uma, 1a linha sem recuo e demais com 0,5 cm
+% Referências: fonte 12, 6 pt antes de cada uma, primeira linha sem recuo e demais com 0,5 cm
 \renewenvironment{thebibliography}[1]{%
   \section*{7. Referências Bibliográficas}%
   \list{}{\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}%
@@ -55,18 +50,23 @@
   \sloppy}{\endlist}
 \newcommand{\refitem}[1]{\vspace{6pt}\item #1}
 
+% ---------------------------------------------------------------
+% PREENCHER ANTES DE ENTREGAR (só estes dois campos):
+\newcommand{\emailsintegrantes}{\textcolor{red}{[e-mails dos cinco integrantes]}}
+\newcommand{\orientador}{\textcolor{red}{[nome do orientador]}}
+% ---------------------------------------------------------------
+
 \pagestyle{empty}
 
 \begin{document}
 
-% ---------- Cabeçalho (modelo do template) ----------
 \begin{center}
   {\Large\bfseries SpotSense: Estacionamento Inteligente com Monitoramento de Vagas em Tempo Real\par}
   \vspace{14pt}
   {\normalsize INTERNET DAS COISAS: APLICAÇÕES E OPORTUNIDADES DE NEGÓCIO\\PUC MINAS\par}
   \vspace{14pt}
-  {\normalsize\bfseries Kleberson Crystyan de Lima, Jules Eloisio Moraes Lima, Vitor Hugo Granato Moreira do Prado, João Eduardo Lino, Gabriel Henrrique Custódio, \PREENCHER{nome do orientador}\par}
-  {\normalsize \PREENCHER{e-mails dos cinco integrantes e do orientador}\par}
+  {\normalsize\bfseries Kleberson Crystyan de Lima, Jules Eloisio Moraes Lima, Vitor Hugo Granato Moreira do Prado, João Eduardo Lino, Gabriel Henrrique Custódio, \orientador\par}
+  {\normalsize \emailsintegrantes\par}
 \end{center}
 
 \input{secoes/00-resumo}

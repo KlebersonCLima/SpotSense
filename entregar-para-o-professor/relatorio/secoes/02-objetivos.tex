@@ -1,0 +1,15 @@
+\section{Objetivos}
+
+O objetivo geral foi desenvolver uma plataforma web integrada a um dispositivo IoT capaz de mostrar, em tempo real, se uma vaga de estacionamento está livre ou ocupada, e validar a ideia em uma maquete com uma vaga física de verdade.
+
+Para chegar lá, definimos metas mais específicas:
+
+\begin{itemize}
+  \item integrar o hardware (sensor HC-SR04 e ESP32) com o software (função na nuvem, banco de dados e aplicação web) de modo que a informação percorra todo o caminho sozinha;
+  \item fazer a comunicação entre os módulos de forma autenticada, com um token por dispositivo, sem deixar nenhuma chave administrativa dentro da placa;
+  \item testar a conectividade, incluindo a queda e o retorno do Wi-Fi e o uso de mais de uma rede, e medir quanto tempo o sistema leva para refletir uma mudança na vaga;
+  \item armazenar a situação das vagas e um histórico de mudanças, indicando se cada uma veio do sensor ou de um clique manual;
+  \item impor no próprio banco as regras de negócio, principalmente a de que a vaga física não pode ser alterada pela tela;
+  \item atualizar a interface em tempo real, sem precisar recarregar a página;
+  \item avaliar a aplicabilidade comercial da solução, com público-alvo, escalabilidade e modelos de negócio.
+\end{itemize}

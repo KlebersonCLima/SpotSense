@@ -5,7 +5,7 @@
 **Tempo:** os grupos têm ~10 minutos (horários de 10 em 10 min no cronograma). Mire em 8 min de fala + perguntas.
 **Datas:** 02/12 (quarta) ou 04/12 (sexta) — confirmar a do grupo.
 
-Salvar aqui: `SpotSense-slides.pptx` e `SpotSense-slides.pdf`. Prints em `prints/` (ou reaproveitar de `../5-evidencias/prints/`).
+Salvar aqui: `SpotSense-slides.pptx` e `SpotSense-slides.pdf`. Imagens prontas em `../relatorio/figuras/`.
 
 ## Estrutura sugerida (≈ 14 slides)
 
@@ -31,7 +31,7 @@ Salvar aqui: `SpotSense-slides.pptx` e `SpotSense-slides.pdf`. Prints em `prints
 
 ## Prints/screencasts a capturar
 
-Ver a lista em [../5-evidencias/LEIAME.md](../5-evidencias/LEIAME.md).
+Ver a lista em [../relatorio/figuras/](../relatorio/figuras/).
 
 ## Perguntas prováveis
 

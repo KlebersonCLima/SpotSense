@@ -1,0 +1,9 @@
+\section{Introdução}
+
+Quem já foi a um shopping num sábado sabe como é rodar o estacionamento inteiro atrás de uma vaga. Perde-se tempo, gasta-se combustível e o movimento de carros procurando lugar ainda atrapalha quem está saindo. Do lado de quem administra o estacionamento, o problema é parecido: normalmente não existe um número confiável de quantas vagas estão ocupadas naquele momento, e a contagem acaba sendo feita por funcionários ou estimada.
+
+Esse cenário combina bem com Internet das Coisas, porque o dado que falta está no mundo físico (a vaga tem um carro ou não tem) e precisa chegar a quem decide, que pode ser o motorista no celular ou o gestor no computador. Pensamos então no SpotSense, uma plataforma web para cadastrar estacionamentos e acompanhar suas vagas em tempo real. Um sensor mede a vaga, uma placa com Wi-Fi envia a informação para a nuvem e a tela se atualiza sozinha, sem ninguém apertar nada.
+
+No projeto existem dois tipos de vaga. A vaga simulada é alterada pelo usuário clicando na tela, e serve para representar o restante do estacionamento numa demonstração, já que não dá para montar dezenas de sensores. A vaga física tem sensor, e o estado dela só pode ser mudado por ele. Essa diferença é uma regra importante do sistema e, como explicamos mais adiante, ela é garantida pelo banco de dados e não apenas pela interface.
+
+O impacto esperado é reduzir o tempo que o motorista gasta procurando vaga e dar ao gestor uma visão da ocupação sem depender de contagem manual. Com esses dados também ficam possíveis serviços que dependem de saber a ocupação, como reserva de vaga e preço variável, que discutimos na Seção 5.

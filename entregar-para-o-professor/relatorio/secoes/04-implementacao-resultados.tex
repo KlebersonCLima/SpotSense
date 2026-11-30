@@ -1,0 +1,228 @@
+\section{Implementação e Resultados}
+
+\subsection{Etapas de montagem e codificação}
+
+Fomos construindo o projeto aos poucos, e cada etapa só avançava depois de funcionar sozinha. Isso ajudou bastante quando alguma coisa dava errado, porque sabíamos em qual camada procurar. O histórico do repositório no GitHub registra essa ordem.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{1.9cm}p{3.1cm}p{6.1cm}p{3.6cm}@{}}
+\toprule
+\textbf{Período} & \textbf{Etapa} & \textbf{O que foi feito} & \textbf{Como validamos} \\
+\midrule
+04/11 & Estrutura do projeto & Repositório único com o site, o banco e o firmware; regras e documentação de contexto & Instalação e \textit{lint} \\
+04/11 a 13/11 & Banco e site & Tabelas, regras de segurança no banco, telas, mapa em tempo real e função que recebe os dados da placa & \texttt{curl} simulando a placa, antes de ela existir \\
+13/11 & Protótipo com Arduino UNO & Sensor ligado ao UNO e um script no notebook que repassa a leitura ao servidor & Mão sobre o sensor mudava a vaga no site \\
+13/11 a 26/11 & Ajuste do sensor & Mediana, calibração automática, histerese e confirmações, depois de vários falsos ``ocupada'' & Leituras impressas ao vivo \\
+26/11 & ESP32 e nuvem & Placa com Wi-Fi enviando direto à função; Supabase na nuvem e site no GitHub Pages & Monitor serial com \texttt{HTTP 200} \\
+28/11 a 30/11 & Testes e otimização & Medição de tempos, correção de falhas encontradas e envio em tarefa separada & Ensaios com a maquete (Seção 4.7) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Conexões entre o sensor e o microcontrolador}
+
+O sensor é ligado ao ESP32 com quatro fios, conforme a tabela. O ponto que exige cuidado é o pino Echo: o HC-SR04 responde com 5 V, mas os pinos do ESP32 aguentam no máximo 3,3 V. Por isso colocamos um divisor de tensão, com o Echo ligado a um resistor de 1 k$\Omega$, o ponto do meio indo ao GPIO 18 e um resistor de 2 k$\Omega$ daí para o GND.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{HC-SR04} & \textbf{ESP32 (DevKit)} & \textbf{Observação} \\
+\midrule
+VCC & VIN (5 V) & Ligado no 3V3 o sensor fica fraco \\
+GND & GND & \\
+Trig & GPIO 5 & \\
+Echo & GPIO 18 & Passa pelo divisor de tensão \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Num dos testes ligamos VCC e GND ao contrário. O sensor esquentou rapidamente e desligamos na hora, mas ele ficou danificado: as leituras passaram a vir sem sentido, variando entre 0,2 e 5,9 cm com o sensor parado, e a placa chegava a marcar a vaga como ocupada sozinha. Só percebemos que o problema era o sensor depois de eliminar outras causas, como o comprimento dos fios e o próprio ESP32, que continuou funcionando normalmente. Trocamos o sensor por outro e a leitura voltou ao normal. Desde então conferimos os rótulos impressos no módulo antes de energizar.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{maquete-sensor-vaga.jpg}
+\caption{Maquete com a vaga física e o sensor HC-SR04 preso à haste de madeira, ligado ao ESP32.}
+\end{figure}
+
+\subsection{Arquitetura e comunicação}
+
+O caminho da informação tem cinco etapas: o sensor mede a distância, o ESP32 decide se a vaga está livre ou ocupada, uma função na nuvem confere o token do dispositivo, o banco grava a nova situação e o \textit{Realtime} do Supabase avisa o site, que atualiza a tela.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caixa/.style={draw, rounded corners=2pt, minimum width=2.3cm, minimum height=1.1cm, align=center, font=\scriptsize},
+  seta/.style={-{Stealth[length=2mm]}, thick},
+  node distance=0.8cm]
+  \node[caixa] (sensor) {Sensor\\HC-SR04};
+  \node[caixa, right=of sensor] (esp) {ESP32\\decide livre ou\\ocupada};
+  \node[caixa, right=of esp] (func) {Edge Function\\confere o token};
+  \node[caixa, right=of func] (banco) {PostgreSQL\\grava a situação};
+  \node[caixa, right=of banco] (site) {Site Nuxt\\atualiza a vaga};
+  \draw[seta] (sensor) -- (esp);
+  \draw[seta] (esp) -- node[above, font=\tiny]{HTTPS} (func);
+  \draw[seta] (func) -- (banco);
+  \draw[seta] (banco) -- node[above, font=\tiny]{Realtime} (site);
+\end{tikzpicture}
+\caption{Caminho da informação, do sensor até a tela.}
+\end{figure}
+
+A placa envia uma requisição HTTP com o identificador e o token do dispositivo nos cabeçalhos e a situação da vaga no corpo:
+
+\begin{lstlisting}
+POST /functions/v1/iot-situacao-vaga
+x-dispositivo-id:    esp32-vaga-20
+x-dispositivo-token: <token do dispositivo>
+corpo:               {"situacao":"ocupada"}
+\end{lstlisting}
+
+A função aceita só o método POST. Se faltarem as credenciais ou o token estiver errado, responde 401; se o corpo for inválido, 400; se o dispositivo estiver desativado, 403; se a vaga ligada a ele não for física, 409. Em caso de sucesso responde 200 e informa se a situação realmente mudou.
+
+O ESP32 manda a situação sempre que ela muda e também a cada 10 segundos, mesmo sem mudança, como sinal de que está vivo. O firmware tem duas redes Wi-Fi cadastradas e tenta primeiro a do hotspot do celular e, se ela não estiver disponível, a da casa. A lógica de envio roda em um núcleo separado do ESP32, para que a leitura do sensor não pare enquanto a requisição está sendo feita.
+
+\subsection{Banco de dados e regras de segurança}
+
+O banco PostgreSQL tem quatro tabelas, mostradas abaixo. O token do dispositivo nunca é guardado: o banco armazena só o \textit{hash} dele, e o valor original aparece uma única vez, no momento em que o dispositivo é registrado.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.2cm}p{9.8cm}@{}}
+\toprule
+\textbf{Tabela} & \textbf{O que guarda} \\
+\midrule
+\texttt{tblestacionamentos} & Estacionamentos, cada um com seu dono \\
+\texttt{tblvagas} & Número, tipo (simulada ou física) e situação (livre ou ocupada) \\
+\texttt{tbldispositivosiot} & Dispositivos ligados às vagas físicas, com o \textit{hash} do token \\
+\texttt{tblhistoricovagas} & Cada mudança de situação e sua origem (manual ou sensor) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As regras importantes ficam no próprio banco. Cada usuário só enxerga os seus estacionamentos, por meio de políticas de segurança por linha (RLS). Um \textit{trigger} recusa a alteração de uma vaga física feita por quem não é o servidor, então a regra continua valendo mesmo que alguém consiga burlar a interface. Outro \textit{trigger} grava o histórico automaticamente. A chave administrativa (\texttt{service\_role}) existe apenas dentro da função na nuvem, nunca no site e nunca na placa, o que importa porque a placa é um objeto físico que pode ser aberto e lido por qualquer pessoa.
+
+\subsection{Como o firmware decide entre livre e ocupada}
+
+O HC-SR04 é um sensor barato e as leituras isoladas oscilam. Isso apareceu nos primeiros testes, com a vaga marcando ocupada sem ninguém por perto. Por isso o firmware não confia em uma leitura só. Em cada decisão ele faz três medições e usa a do meio (a mediana), o que descarta picos isolados. Quando a placa liga, com a vaga vazia, ela mede a distância até o chão e guarda esse valor como referência, e assim funciona em qualquer altura de montagem sem ajuste manual.
+
+A vaga passa a ocupada quando a leitura fica pelo menos 1,5 cm (ou 8\% da referência, o que for maior) mais perto que a referência, e essa mudança só vale se duas leituras seguidas concordarem. Para voltar a livre, a leitura precisa passar um pouco do limite de ocupação, com uma folga de 0,3 cm. Essa folga pequena (histerese) foi uma correção feita durante os testes e é explicada na Seção 4.8. Se a placa for ligada com algo na vaga e depois esse algo sair, a referência é corrigida sozinha para a nova distância.
+
+\subsection{Aplicação web}
+
+A aplicação foi feita em Nuxt 3, organizada em camadas (páginas, componentes, \textit{composables} e serviços), e tem tema escuro e layout pensado primeiro para o celular. O usuário faz login, cadastra estacionamentos e vagas, acompanha o mapa de vagas e um painel de atividade, e registra o dispositivo IoT de uma vaga física. A Figura 3 mostra o mapa de um estacionamento com vagas simuladas, e a Figura 4 mostra a atividade registrada quando o sensor mudou a vaga 20, cada linha indicando a origem ``Sensor IoT''.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{site-desktop-mapa-vagas-simuladas.jpg}
+\caption{Mapa de um estacionamento com 10 vagas. As vagas simuladas mudam com um clique, e a vaga 10 (ponto verde) é física.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{site-desktop-atividade-sensor.jpg}
+\caption{Mapa com 20 vagas e painel de atividade em tempo real, com as mudanças da vaga 20 feitas pelo sensor.}
+\end{figure}
+
+Para uma vaga física funcionar, ela precisa de um dispositivo registrado. A tela de registro gera o endereço da função, o identificador e o token, e avisa que o token só aparece uma vez (Figura 5; os valores foram cobertos na imagem).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+  \includegraphics[width=\linewidth]{site-login.jpg}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+  \includegraphics[width=\linewidth]{site-modal-dispositivo-iot.jpg}
+\end{minipage}
+\caption{Tela de login e tela de registro do dispositivo IoT.}
+\end{figure}
+
+No celular, a mesma informação aparece em abas (mapa, atividade e gerenciar) e a navegação fica numa barra na parte de baixo da tela. Cada mudança da vaga física gera um aviso na tela, e o aviso mais recente substitui o anterior, para não encher a tela quando a vaga muda várias vezes seguidas.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.31\textwidth}
+  \includegraphics[width=\linewidth]{site-celular-vaga-fisica-ocupada.jpg}
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}
+  \includegraphics[width=\linewidth]{site-celular-vaga-fisica-livre.jpg}
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}
+  \includegraphics[width=\linewidth]{site-celular-atividade-sensor.jpg}
+\end{minipage}
+\caption{Aplicação no celular: vaga 20 ocupada, vaga 20 livre e aba de atividade.}
+\end{figure}
+
+A regra da vaga física também aparece na interface. Ao tentar clicar numa vaga física, o usuário recebe o aviso de que o estado dela é definido apenas pelo sensor (Figura 7).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{site-desktop-bloqueio-vaga-fisica.jpg}
+\caption{Aviso exibido ao tentar alternar uma vaga física pela tela.}
+\end{figure}
+
+\subsection{Testes e resultados}
+
+Os testes foram feitos na maquete, com o sensor a cerca de 9 cm da superfície da vaga e um objeto com mais de 2 cm de altura colocado e retirado diretamente sob o sensor. Medimos o tempo entre o momento em que o objeto aparecia e o momento em que a placa enviava a nova situação ao servidor. Um bip no computador marcava o instante em que a pessoa deveria colocar ou tirar o objeto, então todos os tempos incluem o tempo de reação de quem fazia o teste, algo entre meio segundo e um segundo.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllccc@{}}
+\toprule
+\textbf{Rodada} & \textbf{Ação} & \textbf{Resultado} & \textbf{Detecção (s)} & \textbf{Envio (s)} & \textbf{Total (s)} \\
+\midrule
+1 & Colocar & ocupada & 2,04 & 1,82 & 3,85 \\
+2 & Tirar & livre & 1,86 & 1,62 & 3,48 \\
+3 & Colocar & ocupada & 2,01 & 2,35 & 4,36 \\
+4 & Tirar & livre & 1,40 & 1,39 & 2,79 \\
+5 & Colocar & ocupada & 1,57 & 1,13 & 2,70 \\
+6 & Tirar & livre & 1,28 & 0,89 & 2,17 \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Média}} & 1,69 & 1,53 & 3,23 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As seis rodadas deram a resposta correta. A parte da detecção depende do sensor e das confirmações, e a do envio depende da rede e do servidor. Nesses ensaios a placa estava na rede da casa, que chegava ao ESP32 com sinal de $-72$ dBm, considerado fraco, e foi isso que mais variou entre uma rodada e outra, de 0,9 a 2,3 s para um envio.
+
+Depois dessas medições fizemos duas mudanças no firmware (Seção 4.8): a leitura passou a confirmar a mudança com duas leituras de três medições, em vez de três leituras de cinco medições, e o envio passou a rodar em um núcleo separado. Como a decisão do sensor fica em torno de 0,2 s e os envios com a conexão já aberta levaram de 0,6 a 1,2 s nos registros da placa, estimamos que o tempo entre o objeto aparecer e a vaga ser enviada fique em torno de 1 a 1,5 s na versão final. Essa é uma estimativa feita a partir desses números e não uma nova medição com cronômetro, e a propagação até a tela pelo \textit{Realtime} não foi medida separadamente.
+
+A tabela seguinte reúne os demais testes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.9cm}p{3.3cm}p{5.6cm}@{}}
+\toprule
+\textbf{Teste} & \textbf{Esperado} & \textbf{Obtido} \\
+\midrule
+Calibração com a vaga vazia, sensor a cerca de 9 cm & Distância próxima da real & 9,2 cm; em outras montagens, 8,3 e 11,6 cm, conforme a posição do sensor \\
+Objeto de 2 cm ou mais sob o sensor & Vaga ocupada & Detectado nas 3 colocações; leitura de 4,5 a 4,8 cm contra 9,2 cm da vaga vazia \\
+Vaga vazia observada por 90 s & Nenhuma mudança & Nenhum ``ocupada'' falso \\
+Mão entrando e saindo 12 vezes & Ocupada e livre alternando & Todas as saídas voltaram a livre, depois da correção da histerese \\
+Objeto de 7,4 mm (celular deitado) & Detectar, idealmente & Não detectado, abaixo da margem de 1,5 cm \\
+Objeto na borda da vaga, fora do eixo do sensor & Detectar, idealmente & Não detectado, fora do cone do sensor \\
+Requisição com token errado & Recusada & 401, \texttt{nao\_autorizado} \\
+Requisição sem credenciais & Recusada & 401, \texttt{credenciais\_ausentes} \\
+Corpo com situação inválida & Recusada & 400, \texttt{situacao\_invalida} \\
+Clicar numa vaga física na tela & Estado não muda & O aviso aparece e o estado não muda \\
+Hotspot desligado no momento de ligar & Usar a rede da casa & Pulou o hotspot e conectou na rede da casa \\
+Rede da casa com sinal de $-72$ dBm & Funcionar, ainda que mais lenta & Envios de 0,6 a 5,2 s e um estouro de tempo (\texttt{HTTP -11}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A regra da vaga física foi conferida pela interface. A proteção no banco está implementada com um \textit{trigger}, mas nestes testes não tentamos alterar a tabela diretamente.
+
+\subsection{Problemas encontrados e otimizações}
+
+Os testes mostraram problemas que não tínhamos previsto, e conseguimos resolver os principais.
+
+Um dos problemas foi a luz da placa que ficava acesa depois de tirar o objeto, com a vaga continuando ocupada. Passamos a imprimir a distância lida a cada segundo e vimos que a vaga vazia oscilava entre 8,3 e 9,2 cm, quase 1 cm de diferença, provavelmente por eco das bordas da maquete. A regra de liberação exigia voltar a pelo menos 0,75 cm da referência, e uma leitura de 8,3 cm ainda contava como ocupada. Reduzimos a folga de liberação para 0,3 cm acima do limite de ocupação, e nos 12 ciclos de teste seguintes a vaga sempre voltou a livre.
+
+Tentamos também detectar um celular deitado na vaga, que tem 7,4 mm de espessura segundo a especificação da fabricante (Samsung Electronics, s.d.), diminuindo a margem para 0,4 cm. Com a vaga vazia, isso gerou duas mudanças para ocupada sem nada na vaga, porque a oscilação de quase 1 cm é maior que a margem. Voltamos à margem de 1,5 cm, e por isso a maquete só detecta objetos com mais de 1,5 cm de altura.
+
+Para deixar o sistema mais rápido, fizemos quatro mudanças. A primeira foi corrigir uma espera de até 3 s antes do envio, que acontecia quando a mudança vinha logo depois do envio periódico. A segunda foi reaproveitar a conexão HTTPS entre os envios, já que o aperto de mão do TLS é a parte mais lenta, e enviar o sinal de vida a cada 10 s para a conexão não fechar por inatividade. A terceira foi mover o envio para outro núcleo do ESP32, o que impede o sensor de ficar ``cego'' durante a requisição, que levava de 1 a 2 s. A quarta foi reduzir o número de medições por decisão. No site, a aplicação passou a recarregar as vagas quando a conexão do \textit{Realtime} volta, porque as mudanças ocorridas durante uma queda não são reenviadas.
+
+\subsection{Limitações}
+
+A maquete tem uma única vaga física. O sensor ultrassônico não distingue um carro de qualquer outro objeto, só detecta o que está dentro do cone estreito (cerca de 15 graus) sob ele e precisa de pelo menos 1,5 cm de altura. A placa só usa Wi-Fi de 2,4 GHz, e com sinal fraco os envios ficam lentos. Por fim, o ESP32 faz a conexão HTTPS sem validar o certificado do servidor, o que aceitamos no contexto acadêmico, mas que precisaria ser corrigido num produto real.
