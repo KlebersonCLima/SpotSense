@@ -43,3 +43,6 @@ entregar-para-o-professor/relatorio/*.toc
 entregar-para-o-professor/relatorio/*.out
 entregar-para-o-professor/relatorio/*.bbl
 entregar-para-o-professor/relatorio/*.blg
+
+# Zip do relatorio gerado para subir no Overleaf
+entregar-para-o-professor/*.zip
