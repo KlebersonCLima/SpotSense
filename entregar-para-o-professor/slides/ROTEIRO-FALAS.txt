@@ -1,0 +1,101 @@
+SPOTSENSE - ROTEIRO DE FALAS (VIDEO PITCH E APRESENTACAO EM SALA)
+
+Os dois usam o MESMO arquivo de slides: pitch.html
+  - Video (ate 3 min):   abrir  pitch.html          -> 6 slides
+  - Sala (cerca de 5 min + 5 min de demo ao vivo):  abrir  pitch.html?sala  -> 8 slides
+
+Tecla F = tela cheia. Seta direita = avancar (cada toque revela o proximo item).
+Se o professor aceitar so uma pessoa narrando o video, e mais simples: uma pessoa le tudo.
+
+
+==================================================
+PARTE 1 - VIDEO PITCH (ate 3:00)  |  pitch.html
+==================================================
+
+QUEM FALA                  SLIDES    TEMPO
+Kleberson (introducao)     1 a 3     0:55
+Joao (demo)                4         1:10
+Claudio                    5 e 6     0:45
+TOTAL                                2:50
+
+Slide 1 - Capa (0:08) - KLEBERSON
+- "Esse e o SpotSense: saber, em tempo real, se a vaga esta livre ou ocupada."
+
+Slide 2 - O problema (0:22) - KLEBERSON
+- "Todo mundo ja rodou um estacionamento inteiro atras de vaga. Perde tempo, gasta combustivel e ainda atrapalha quem esta saindo."
+- "E quem administra o lugar nao tem um numero confiavel de quantas vagas estao ocupadas agora."
+
+Slide 3 - Por que agora (0:25) - KLEBERSON
+- "Sensor e placa com Wi-Fi ficaram baratos. Entao da para saber a situacao de cada vaga."
+- "Um sensor mede a vaga, a placa envia a informacao, a nuvem confere e grava, e o site atualiza sozinho. Sem ninguem clicar."
+- Passar a palavra: "O Joao mostra funcionando."
+
+Slide 4 - Demonstracao (1:10) - JOAO
+- Mostrar a tela do site ao lado da maquete (gravar os dois juntos).
+- "Aqui o mapa de vagas. Essas sao simuladas: um clique e elas trocam."
+- "Esta e a vaga fisica. Se eu tentar clicar, o sistema nao deixa: so o sensor muda o estado dela."
+- "Agora coloco um objeto sob o sensor... a vaga vira ocupada sozinha. Tiro o objeto, volta a livre."
+- "Na atividade, a origem aparece como Sensor IoT."
+- Objeto com 2 cm ou mais, bem embaixo do sensor.
+
+Slide 5 - O valor (0:30) - CLAUDIO
+- "Para o gestor: dados de ocupacao em tempo real."
+- "Para o motorista: achar vaga mais rapido."
+- "Para o negocio: cada vaga e uma placa com token proprio, e o modelo e assinatura por vaga monitorada."
+
+Slide 6 - Fechamento (0:15) - CLAUDIO
+- "Esse foi o SpotSense. O codigo e o site estao no GitHub, os links estao na tela. Obrigado."
+
+
+==================================================
+PARTE 2 - APRESENTACAO EM SALA  |  pitch.html?sala
+(cerca de 5 min de slides + 5 min mostrando a ferramenta)
+==================================================
+
+QUEM FALA                  SLIDES    TEMPO
+Kleberson (introducao)     1 a 3     1:25
+Jules                      4         0:40
+Joao (demo ao vivo)        5         0:30 + 5:00 mostrando
+Vitor                      6         0:45
+Claudio                    7 e 8     1:00
+TOTAL                                4:20 de slides + 5:00 de demo = 9:20
+
+Ordem dos slides em sala: 1 Capa, 2 Problema, 3 Por que agora, 4 Todas as etapas,
+5 Demonstracao, 6 Resultados, 7 Valor, 8 Fechamento.
+
+Slides 1 a 3 (1:25) - KLEBERSON
+- Boa noite, somos o grupo do SpotSense, da disciplina de Internet das Coisas. (apresentar o grupo)
+- Problema: motorista rodando atras de vaga; gestor sem numero confiavel; falta informacao automatica sobre cada vaga.
+- Por que agora: sensor e placa com Wi-Fi baratos. Caminho da informacao: sensor, ESP32, funcao na nuvem que confere o token, banco, site.
+- Dizer que ha vaga simulada (clique) e vaga fisica (so o sensor). Passar: "A Jules conta as etapas."
+
+Slide 4 - Todas as etapas (0:40) - JULES
+- Seis etapas, na ordem: estrutura (04/11), banco e site (ate 13/11), prototipo com Arduino UNO (13/11), ajuste do sensor (ate 26/11), ESP32 e nuvem (26/11), testes e otimizacao (28 a 30/11).
+- Uma frase de resultado por etapa, como esta no slide. O objetivo e o resultado de cada uma estao no relatorio.
+- Se o grupo teve outras etapas (pesquisa, escolha do sensor, montagem da maquete), contar aqui.
+- Passar: "O Joao mostra funcionando."
+
+Slide 5 - Demonstracao (0:30 de fala + 5:00 ao vivo) - JOAO
+- Abrir o site, mostrar o mapa, clicar numa vaga simulada.
+- Clicar na vaga fisica: nao deixa, aparece o aviso.
+- Colocar o objeto sob o sensor: a vaga vira ocupada. Tirar: volta a livre. Mostrar a atividade (Sensor IoT).
+- Durante os 5 minutos, mostrar o cadastro de estacionamento e de vagas, e o modal do dispositivo (sem mostrar o token).
+- Lembrar: hotspot do celular ligado ANTES de ligar a placa.
+
+Slide 6 - Resultados (0:45) - VITOR
+- 6 rodadas de colocar e tirar o objeto: 6 de 6 respostas corretas.
+- Tempo medio medido: 3,2 s, contando o tempo de reacao. Estimativa da versao final: 1 a 1,5 s (e estimativa, nao nova medicao).
+- Uma frase sobre o sensor: faz 3 medicoes e usa a do meio, calibra sozinho, tem histerese para nao oscilar.
+
+Slides 7 e 8 (1:00) - CLAUDIO
+- Valor: gestor tem dados; motorista ganha tempo; negocio e assinatura por vaga monitorada. Nao fizemos pesquisa de mercado formal.
+- Fechamento: o codigo e o site estao no GitHub (links na tela). Abrir para perguntas.
+
+
+==================================================
+ANTES DE COMECAR (video e sala)
+==================================================
+- Hotspot do celular ligado (2,4 GHz) ANTES de ligar a placa.
+- Placa ligada com a vaga VAZIA e "Wi-Fi conectado" no monitor serial.
+- Site aberto e logado. Slides em tela cheia (tecla F).
+- Objeto com 2 cm ou mais, bem embaixo do sensor.

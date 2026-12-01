@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SpotSense: pitch de 3 minutos</title>
+  <link rel="stylesheet" href="lib/reset.css">
+  <link rel="stylesheet" href="lib/reveal.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!--
+  Versão curta, para o vídeo pitch (até 3 minutos) e para a apresentação em sala.
+  - pitch.html          : 6 slides, para o VÍDEO.  Tempo: capa 0:08 · problema 0:22 · por que agora 0:25 · demo 1:10 · valor 0:30 · fechamento 0:15
+  - pitch.html?sala     : 8 slides, para a SALA (cerca de 5 min), com os slides extras "Todas as etapas" e "Resultados".
+  O deck completo, com todos os detalhes, está em index.html.
+-->
+<div class="reveal">
+  <div class="rodape">SpotSense · PUC Minas</div>
+  <div class="slides">
+
+    <!-- 1. Capa -->
+    <section data-transition="fade">
+      <div class="capa">
+        <div>
+          <div class="logo">Spot<span class="neon">Sense</span></div>
+          <div class="sub">Saber, em tempo real, se a vaga está livre ou ocupada</div>
+          <div class="disc">Internet das Coisas · PUC Minas</div>
+        </div>
+        <img src="../relatorio/figuras/maquete-sensor-vaga.jpg" alt="Maquete com o sensor sobre a vaga">
+      </div>
+      <aside class="notes">Abrir o vídeo dizendo o nome do projeto e a ideia em uma frase.</aside>
+    </section>
+
+    <!-- 2. Problema -->
+    <section>
+      <h2>O problema</h2>
+      <div class="grade c3">
+        <div class="cartao fragment fade-up" style="min-height:300px"><div class="circulo">1</div><h3 style="color:#fff">Motorista</h3><p class="suave">Rodar o estacionamento atrás de vaga gasta tempo e combustível.</p></div>
+        <div class="cartao fragment fade-up" style="min-height:300px"><div class="circulo">2</div><h3 style="color:#fff">Gestor</h3><p class="suave">Não existe um número confiável de quantas vagas estão ocupadas agora.</p></div>
+        <div class="cartao fragment fade-up" style="min-height:300px"><div class="circulo">3</div><h3 style="color:#fff">Cidade</h3><p class="suave">Carros circulando em busca de vaga aumentam o trânsito e a emissão.</p></div>
+      </div>
+      <p class="fragment fade-up" style="font-size:1.2em;margin-top:52px">Falta <span class="neon negrito">informação automática</span> sobre cada vaga.</p>
+      <aside class="notes">Problema, em 20 segundos: todo mundo já rodou um estacionamento atrás de vaga, e quem administra o lugar não sabe quantas vagas estão ocupadas agora.</aside>
+    </section>
+
+    <!-- 3. Solucao e motivacao -->
+    <section>
+      <h2>Por que agora</h2>
+      <p style="font-size:0.85em">Sensor e placa com Wi-Fi ficaram baratos: dá para saber a situação de cada vaga e mostrar no site, sem ninguém clicar.</p>
+      <div class="fluxo">
+        <div class="passo fragment fade-up">Sensor HC&#8209;SR04</div><div class="seta fragment fade-up">›</div>
+        <div class="passo fragment fade-up">ESP32 decide livre ou ocupada</div><div class="seta fragment fade-up">›</div>
+        <div class="passo fragment fade-up">Edge Function confere o token</div><div class="seta fragment fade-up">›</div>
+        <div class="passo fragment fade-up">PostgreSQL grava</div><div class="seta fragment fade-up">›</div>
+        <div class="passo fragment fade-up">Site Nuxt atualiza a tela</div>
+      </div>
+      <aside class="notes">Motivação e justificativa: sensores e placas com Wi-Fi custam pouco hoje. Explicar o caminho da informação da esquerda para a direita, sem se alongar.</aside>
+    </section>
+
+    <!-- (so na sala) Todas as etapas -->
+    <section class="so-sala">
+      <h2>Todas as etapas do semestre</h2>
+      <div class="tempo">
+        <div class="etp fragment fade-up"><div class="circulo">1</div><div class="cartao"><h3>Estrutura</h3><div class="d">04/11</div><p>Base e regras prontas</p></div></div>
+        <div class="etp fragment fade-up"><div class="circulo">2</div><div class="cartao"><h3>Banco e site</h3><div class="d">04/11 a 13/11</div><p>Mapa em tempo real</p></div></div>
+        <div class="etp fragment fade-up"><div class="circulo">3</div><div class="cartao"><h3>Protótipo com UNO</h3><div class="d">13/11</div><p>Mão no sensor muda a vaga</p></div></div>
+        <div class="etp fragment fade-up"><div class="circulo">4</div><div class="cartao"><h3>Ajuste do sensor</h3><div class="d">13/11 a 26/11</div><p>Sem falsos "ocupada"</p></div></div>
+        <div class="etp fragment fade-up"><div class="circulo">5</div><div class="cartao"><h3>ESP32 e nuvem</h3><div class="d">26/11</div><p>Placa envia direto (HTTP 200)</p></div></div>
+        <div class="etp fragment fade-up"><div class="circulo">6</div><div class="cartao"><h3>Testes e otimização</h3><div class="d">28/11 a 30/11</div><p>6 de 6 corretas, mais rápido</p></div></div>
+      </div>
+      <p class="suave" style="font-size:0.62em;margin-top:30px">O objetivo e o resultado de cada etapa estão no relatório e no deck completo (index.html).</p>
+      <aside class="notes">Visão geral das seis etapas do semestre, na ordem em que aconteceram. Não detalhar: o objetivo e o resultado de cada etapa estão no relatório e no deck completo (index.html). Se o grupo teve outras etapas (pesquisa, escolha do sensor, montagem da maquete), acrescentar neste slide.</aside>
+    </section>
+
+    <!-- 4. Demonstracao -->
+    <section>
+      <h2>Demonstração</h2>
+      <div class="grade c2" style="grid-template-columns:1.5fr 1fr;align-items:start">
+        <div class="celulares">
+          <figure class="fragment fade-up"><img src="../relatorio/figuras/site-celular-vaga-fisica-ocupada.jpg" alt="Vaga 20 ocupada"><figcaption>Vaga 20 ocupada</figcaption></figure>
+          <figure class="fragment fade-up"><img src="../relatorio/figuras/site-celular-vaga-fisica-livre.jpg" alt="Vaga 20 livre"><figcaption>Vaga 20 livre</figcaption></figure>
+          <figure class="fragment fade-up"><img src="../relatorio/figuras/site-celular-bloqueio-vaga-fisica.jpg" alt="Aviso ao clicar na vaga física"><figcaption>Clique na vaga física é bloqueado</figcaption></figure>
+        </div>
+        <div class="cartao">
+          <h3>O que vamos mostrar</h3>
+          <ol style="font-size:0.8em;margin-top:14px">
+            <li>Mapa de vagas</li>
+            <li>Vaga simulada: um clique</li>
+            <li>Vaga física: bloqueada na tela</li>
+            <li>Objeto sob o sensor: vira ocupada</li>
+            <li>Atividade: origem "Sensor IoT"</li>
+          </ol>
+        </div>
+      </div>
+      <aside class="notes">Neste slide, mostrar a demo de verdade: gravar a tela do site ao lado da maquete, ou cortar para a gravação. Objeto com 2 cm ou mais, bem embaixo do sensor.</aside>
+    </section>
+
+    <!-- (so na sala) Resultados -->
+    <section class="so-sala">
+      <h2>Resultados dos testes</h2>
+      <div class="grade c2" style="grid-template-columns:1.25fr 1fr;align-items:start">
+        <div class="cartao" style="padding:20px 24px 14px">
+          <h3 style="color:#fff;font-size:0.7em;margin-bottom:10px">Tempo por rodada (s)</h3>
+          <div class="grafico">
+            <div class="col"><div class="pilha"><div class="seg det" style="--s:2.04">2,0</div><div class="seg env" style="--s:1.82">1,8</div></div><div class="rot">1</div></div>
+            <div class="col"><div class="pilha"><div class="seg det" style="--s:1.86">1,9</div><div class="seg env" style="--s:1.62">1,6</div></div><div class="rot">2</div></div>
+            <div class="col"><div class="pilha"><div class="seg det" style="--s:2.01">2,0</div><div class="seg env" style="--s:2.35">2,4</div></div><div class="rot">3</div></div>
+            <div class="col"><div class="pilha"><div class="seg det" style="--s:1.40">1,4</div><div class="seg env" style="--s:1.39">1,4</div></div><div class="rot">4</div></div>
+            <div class="col"><div class="pilha"><div class="seg det" style="--s:1.57">1,6</div><div class="seg env" style="--s:1.13">1,1</div></div><div class="rot">5</div></div>
+            <div class="col"><div class="pilha"><div class="seg det" style="--s:1.28">1,3</div><div class="seg env" style="--s:0.89">0,9</div></div><div class="rot">6</div></div>
+          </div>
+          <div class="legenda"><span><i style="background:var(--neon)"></i>Detecção pelo sensor</span><span><i style="background:#fff"></i>Envio ao servidor</span></div>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="cartao destaque"><div class="num"><span data-contar="6">6</span> de 6</div><div class="leg">respostas corretas</div></div>
+          <div class="cartao destaque"><div class="num"><span data-contar="3.2" data-dec="1">3,2</span> s</div><div class="leg">média medida (inclui o tempo de reação)</div></div>
+          <div class="cartao destaque"><div class="num">1 a 1,5 s</div><div class="leg">estimativa da versão final</div></div>
+        </div>
+      </div>
+      <aside class="notes">Foram 6 rodadas de colocar e tirar o objeto, todas corretas. A média medida foi de 3,2 s, contando o tempo de reação de quem testava. Depois fizemos otimizações no firmware, e a estimativa para a versão final é de 1 a 1,5 s; é uma estimativa, não uma nova medição.</aside>
+    </section>
+
+    <!-- 5. Valor -->
+    <section>
+      <h2>O valor da solução</h2>
+      <div class="grade c3">
+        <div class="cartao fragment fade-up" style="min-height:300px"><h3>Para o gestor</h3><p>Dados de ocupação em tempo real, sem contar vagas na mão.</p></div>
+        <div class="cartao fragment fade-up" style="min-height:300px"><h3>Para o motorista</h3><p>Achar vaga mais rápido, com menos tempo e combustível gastos.</p></div>
+        <div class="cartao fragment fade-up" style="min-height:300px"><h3>Para o negócio</h3><p>Cada vaga é uma placa com token próprio. Assinatura por vaga monitorada.</p></div>
+      </div>
+      <aside class="notes">Fechar o valor: o gestor tem dados, o motorista ganha tempo e o modelo de negócio é assinatura por vaga monitorada. É um serviço que escala vaga a vaga.</aside>
+    </section>
+
+    <!-- 6. Fechamento -->
+    <section data-transition="fade">
+      <div class="capa" style="grid-template-columns:1fr">
+        <div>
+          <div class="logo">Spot<span class="neon">Sense</span></div>
+          <div class="links fragment fade-up" style="margin-bottom:26px">
+            <span class="suave">Código:</span> <b>github.com/KlebersonCLima/SpotSense</b><br>
+            <span class="suave">Site:</span> <b>klebersonclima.github.io/SpotSense</b>
+          </div>
+          <div class="equipe">
+            Kleberson Crystyan de Lima · Jules Eloisio Moraes Lima · Vitor Hugo Granato Moreira do Prado<br>
+            João Eduardo Lino · Gabriel Henrrique Custódio · Claudio Faria
+          </div>
+        </div>
+      </div>
+      <aside class="notes">Fechar com o nome do projeto, a equipe e os links do código e do site. Agradecer.</aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="lib/reveal.js"></script>
+<script src="lib/notes.js"></script>
+<script>
+  // Sem "?sala" na URL, tira os slides extras: o vídeo fica com 6 slides.
+  if (location.search.indexOf('sala') === -1) {
+    document.querySelectorAll('section.so-sala').forEach(function (s) { s.remove(); });
+  }
+  // Conta de 0 até o valor quando o slide aparece (números dos resultados).
+  function contar(slide) {
+    if (!slide) return;
+    slide.querySelectorAll('[data-contar]').forEach(function (el) {
+      var alvo = parseFloat(el.dataset.contar), dec = parseInt(el.dataset.dec || '0', 10);
+      var ini = performance.now(), dur = 900;
+      (function passo(t) {
+        var q = Math.min((t - ini) / dur, 1), v = alvo * (1 - Math.pow(1 - q, 3));
+        el.textContent = v.toFixed(dec).replace('.', ',');
+        if (q < 1) requestAnimationFrame(passo);
+      })(ini);
+    });
+  }
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.04, center: false,
+    hash: true, controls: true, progress: true, slideNumber: 'c/t',
+    transition: 'slide', transitionSpeed: 'default', backgroundTransition: 'fade',
+    pdfSeparateFragments: false,
+    plugins: [RevealNotes]
+  }).then(function () {
+    contar(Reveal.getCurrentSlide());
+    Reveal.on('slidechanged', function (e) { contar(e.currentSlide); });
+  });
+</script>
+</body>
+</html>

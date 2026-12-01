@@ -102,6 +102,19 @@ html, body { background: var(--fundo); }
 }
 .fluxo .seta { color: var(--neon); font-size: 1.4em; font-weight: 800; }
 
+/* ---------- linha do tempo (todas as etapas) ---------- */
+.tempo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; position: relative; margin-top: 8px; }
+.tempo::before {
+  content: ""; position: absolute; top: 26px; left: 4%; right: 4%; height: 3px;
+  background: rgba(255, 255, 255, 0.14); z-index: 0;
+}
+.tempo .etp { position: relative; z-index: 1; }
+.tempo .circulo { margin-bottom: 16px; }
+.tempo .cartao { padding: 16px 16px 18px; min-height: 250px; }
+.tempo .cartao h3 { color: var(--texto); font-size: 0.62em; margin-bottom: 4px; line-height: 1.2; }
+.tempo .cartao .d { color: var(--suave); font-size: 0.5em; margin-bottom: 12px; }
+.tempo .cartao p { font-size: 0.56em; line-height: 1.3; color: var(--neon); font-weight: 600; }
+
 /* ---------- etapas ---------- */
 .etapa .data { color: var(--suave); font-size: 0.6em; margin-bottom: 4px; }
 .etapa h3 { font-size: 1.05em; margin-bottom: 2px; color: var(--texto); }
