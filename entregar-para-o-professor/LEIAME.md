@@ -41,7 +41,7 @@ entregar-para-o-professor/
 - [ ] `relatorio.pdf` gerado no Overleaf, sem texto vermelho
 - [ ] Repositório público com o push final: https://github.com/KlebersonCLima/SpotSense
 - [ ] Site abrindo: https://klebersonclima.github.io/SpotSense/
-- [ ] Slides: `slides/pitch.html?sala` para apresentar (vídeo: `slides/pitch.html`)
+- [ ] Slides: `slides/pitch.html?sala` para apresentar (vídeo: `slides/pitch.html`); PDF de reserva: `slides/SpotSense-pitch.pdf`
 - [ ] Vídeo com duração de até 3:00 e áudio audível
 - [ ] Todos os integrantes citados no relatório e nos slides
 - [ ] Forma de envio conferida (plataforma ou e-mail do professor)

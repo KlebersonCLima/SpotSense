@@ -9,6 +9,7 @@
 | Arquivo | Para quê |
 |---|---|
 | `pitch.html` | **O único conjunto de slides.** Sem `?sala`: 6 slides, para o vídeo (até 3 min). Com `?sala` (`pitch.html?sala`): 8 slides, para a sala |
+| `SpotSense-pitch.pdf` | Os 8 slides da versão de sala em PDF (com todas as animações reveladas), de reserva se o navegador falhar |
 | `ROTEIRO-FALAS.txt` | Quem fala o quê, no vídeo e em sala |
 | `estilo.css` | Visual dos slides |
 | `lib/` | Reveal.js (licença MIT), já incluído. **Funciona sem internet** |

@@ -15,7 +15,7 @@ PARTE 1 - VIDEO PITCH (ate 3:00)  |  pitch.html
 QUEM FALA                  SLIDES    TEMPO
 Kleberson (introducao)     1 a 3     0:55
 Joao (demo)                4         1:10
-Claudio                    5 e 6     0:45
+Gabriel                    5 e 6     0:45
 TOTAL                                2:50
 
 Slide 1 - Capa (0:08) - KLEBERSON
@@ -38,12 +38,12 @@ Slide 4 - Demonstracao (1:10) - JOAO
 - "Na atividade, a origem aparece como Sensor IoT."
 - Objeto com 2 cm ou mais, bem embaixo do sensor.
 
-Slide 5 - O valor (0:30) - CLAUDIO
+Slide 5 - O valor (0:30) - GABRIEL
 - "Para o gestor: dados de ocupacao em tempo real."
 - "Para o motorista: achar vaga mais rapido."
 - "Para o negocio: cada vaga e uma placa com token proprio, e o modelo e assinatura por vaga monitorada."
 
-Slide 6 - Fechamento (0:15) - CLAUDIO
+Slide 6 - Fechamento (0:15) - GABRIEL
 - "Esse foi o SpotSense. O codigo e o site estao no GitHub, os links estao na tela. Obrigado."
 
 
@@ -57,7 +57,7 @@ Kleberson (introducao)     1 a 3     1:25
 Jules                      4         0:40
 Joao (demo ao vivo)        5         0:30 + 5:00 mostrando
 Vitor                      6         0:45
-Claudio                    7 e 8     1:00
+Gabriel                    7 e 8     1:00
 TOTAL                                4:20 de slides + 5:00 de demo = 9:20
 
 Ordem dos slides em sala: 1 Capa, 2 Problema, 3 Por que agora, 4 Todas as etapas,
@@ -87,7 +87,7 @@ Slide 6 - Resultados (0:45) - VITOR
 - Tempo medio medido: 3,2 s, contando o tempo de reacao. Estimativa da versao final: 1 a 1,5 s (e estimativa, nao nova medicao).
 - Uma frase sobre o sensor: faz 3 medicoes e usa a do meio, calibra sozinho, tem histerese para nao oscilar.
 
-Slides 7 e 8 (1:00) - CLAUDIO
+Slides 7 e 8 (1:00) - GABRIEL
 - Valor: gestor tem dados; motorista ganha tempo; negocio e assinatura por vaga monitorada. Nao fizemos pesquisa de mercado formal.
 - Fechamento: o codigo e o site estao no GitHub (links na tela). Abrir para perguntas.
 
