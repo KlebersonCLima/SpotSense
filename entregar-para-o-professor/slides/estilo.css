@@ -51,6 +51,7 @@ html, body { background: var(--fundo); }
 .reveal .slide-number {
   background: transparent; color: var(--suave); font-size: 16px; right: 24px; bottom: 16px;
 }
+.reveal .slide-number a { color: inherit; text-decoration: none; }
 
 /* rodape fixo */
 .reveal .rodape {
